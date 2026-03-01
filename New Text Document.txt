@@ -1,0 +1,40 @@
+Render & MongoDB Deployment Guide
+Follow these simple steps to put your "Win to Win" POS system on the internet so anyone can see the live grid!
+
+Step 1: Push Code to GitHub
+Since you don't have Node.js or Git installed locally, the easiest way is:
+
+Go to GitHub.com and create a new repository (e.g., win-to-win-pos).
+Click "uploading an existing file" on the repo page.
+Drag and drop all the files from your pos mini 2 folder:
+public (Folder containing 
+index.html
+, 
+styles.css
+, 
+app.js
+)
+package.json
+server.js
+Click Commit Changes.
+Step 2: Get your MongoDB Connection String
+Log into your MongoDB Atlas account.
+Click Connect on your Database deployment.
+Choose Drivers (Node.js).
+Copy the connection string. It looks like this: mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+Remember to replace <password> with your actual database user password!
+Step 3: Deploy on Render.com
+Go to Render.com and log in with your GitHub account.
+Click New + and select Web Service.
+Choose "Build and deploy from a Git repository" and select your win-to-win-pos GitHub repo.
+Fill in the details:
+Name: win-to-win (or anything you like)
+Environment: Node
+Build Command: npm install
+Start Command: npm start
+Scroll down to Environment Variables (Very Important!) and add these 3 variables exactly as written:
+Key: ADMIN_USER | Value: MGC
+Key: ADMIN_PASS | Value: 19951208
+Key: MONGO_URI | Value: (Paste your MongoDB connection string from Step 2 here)
+Click Create Web Service.
+Render will now build your app. In a few minutes, you will get a live .onrender.com link at the top. You can open it on your phone or share it with anyone!

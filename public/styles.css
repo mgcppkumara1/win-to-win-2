@@ -1,0 +1,119 @@
+/* Custom additions to Tailwind */
+
+/* Grid Layout for numbers */
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    /* tight gap for phones */
+}
+
+@media (min-width: 480px) {
+    .number-grid {
+        gap: 0.75rem;
+        /* medium mobile */
+    }
+}
+
+@media (min-width: 768px) {
+    .number-grid {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 1rem;
+        /* desktop/tablet */
+    }
+}
+
+/* Number Button Styles */
+.number-btn {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    /* Slightly smaller to fit gracefully */
+    font-weight: 700;
+    border-radius: 0.75rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    user-select: none;
+}
+
+/* Available State */
+.number-btn.available {
+    background-color: #1e293b;
+    /* dark-card */
+    border: 1px solid #334155;
+    color: #e2e8f0;
+}
+
+.number-btn.available:hover {
+    background-color: #334155;
+    border-color: #FFD700;
+    /* gold */
+    color: #FFD700;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(255, 215, 0, 0.1);
+}
+
+.number-btn.available:active {
+    transform: scale(0.95);
+}
+
+/* Sold Out / Locked State */
+.number-btn.sold {
+    background-color: #0f172a;
+    border: 1px solid #dc2626;
+    /* red */
+    color: #ef4444;
+    cursor: not-allowed;
+    position: relative;
+    overflow: hidden;
+    opacity: 0.7;
+}
+
+.number-btn.sold::after {
+    content: "X";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: rgba(220, 38, 38, 0.2);
+    font-weight: 900;
+}
+
+@media (min-width: 768px) {
+    .number-btn.sold::after {
+        font-size: 3rem;
+    }
+}
+
+/* Modal Animations */
+.modal-show {
+    opacity: 1 !important;
+}
+
+.modal-show #modal-content {
+    transform: scale(1) !important;
+}
+
+/* Custom Scrollbar for tables */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
